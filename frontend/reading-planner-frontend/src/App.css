@@ -1,0 +1,340 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Importando fontes vintage */
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --radius: 0.625rem;
+  --background: #F3D7D4;
+  --foreground: #702C2B;
+  --card: #EBD8CE;
+  --card-foreground: #702C2B;
+  --popover: #EBD8CE;
+  --popover-foreground: #702C2B;
+  --primary: #702C2B;
+  --primary-foreground: #F3D7D4;
+  --secondary: #DB9F95;
+  --secondary-foreground: #702C2B;
+  --muted: #DB9F95;
+  --muted-foreground: #702C2B;
+  --accent: #C56869;
+  --accent-foreground: #F3D7D4;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #C56869;
+  --input: #EBD8CE;
+  --ring: #702C2B;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Courier Prime', monospace;
+  }
+}
+
+/* Estilos Vintage */
+.vintage-bg {
+  background-color: #F3D7D4;
+  background-image: 
+    url("/src/assets/sticker1.png"),
+    url("/src/assets/sticker2.png"),
+    url("/src/assets/sticker3.png"),
+    radial-gradient(circle at 20% 80%, rgba(194, 104, 105, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(219, 159, 149, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(235, 216, 206, 0.2) 0%, transparent 50%);
+  background-repeat: no-repeat;
+  background-position:
+    top 5% left 10%,
+    bottom 10% right 15%,
+    top 25% right 5%;
+  background-size:
+    100px 100px,
+    120px 120px,
+    80px 80px;
+  min-height: 100vh;
+}
+
+.vintage-title {
+  font-family: 'Special Elite', cursive;
+  color: #702C2B;
+  text-shadow: 2px 2px 4px rgba(112, 44, 43, 0.3);
+  letter-spacing: 2px;
+}
+
+.vintage-subtitle {
+  font-family: 'Courier Prime', monospace;
+  color: #C56869;
+  font-style: italic;
+}
+
+.vintage-button {
+  background-color: #702C2B;
+  color: #F3D7D4;
+  border: 2px solid #702C2B;
+  font-family: 'Courier Prime', monospace;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 3px 3px 0px #C56869;
+}
+
+.vintage-button:hover {
+  background-color: #C56869;
+  border-color: #C56869;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #702C2B;
+}
+
+.vintage-button-outline {
+  background-color: transparent;
+  color: #702C2B;
+  border: 2px solid #702C2B;
+  font-family: 'Courier Prime', monospace;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.vintage-button-outline:hover {
+  background-color: #702C2B;
+  color: #F3D7D4;
+}
+
+.vintage-button-reading {
+  background-color: #C56869;
+  color: #F3D7D4;
+  border: 2px solid #C56869;
+  font-family: 'Courier Prime', monospace;
+  font-weight: bold;
+}
+
+.vintage-button-reading:hover {
+  background-color: #702C2B;
+  border-color: #702C2B;
+}
+
+.vintage-button-finished {
+  background-color: #DB9F95;
+  color: #702C2B;
+  border: 2px solid #DB9F95;
+  font-family: 'Courier Prime', monospace;
+  font-weight: bold;
+}
+
+.vintage-button-finished:hover {
+  background-color: #C56869;
+  color: #F3D7D4;
+  border-color: #C56869;
+}
+
+.vintage-card {
+  background-color: #EBD8CE;
+  border: 3px solid #C56869;
+  box-shadow: 5px 5px 15px rgba(112, 44, 43, 0.2);
+  border-radius: 15px;
+}
+
+.vintage-card-title {
+  font-family: 'Special Elite', cursive;
+  color: #702C2B;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.vintage-book-card {
+  background-color: #EBD8CE;
+  border: 2px solid #DB9F95;
+  box-shadow: 3px 3px 10px rgba(112, 44, 43, 0.15);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.vintage-book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 5px 5px 20px rgba(112, 44, 43, 0.25);
+  border-color: #C56869;
+}
+
+.vintage-book-cover {
+  border: 3px solid #C56869;
+  box-shadow: 2px 2px 8px rgba(112, 44, 43, 0.3);
+}
+
+.vintage-book-title {
+  font-family: 'Special Elite', cursive;
+  color: #702C2B;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.vintage-book-author {
+  font-family: 'Courier Prime', monospace;
+  color: #C56869;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.vintage-book-details {
+  font-family: 'Courier Prime', monospace;
+  color: #702C2B;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.vintage-book-details p {
+  margin-bottom: 0.25rem;
+}
+
+.vintage-quote {
+  font-family: 'Courier Prime', monospace;
+  color: #702C2B;
+  font-style: italic;
+  background-color: rgba(219, 159, 149, 0.2);
+  padding: 0.75rem;
+  border-left: 4px solid #C56869;
+  border-radius: 0 8px 8px 0;
+  margin: 0.5rem 0;
+}
+
+.vintage-label {
+  font-family: 'Courier Prime', monospace;
+  color: #702C2B;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.vintage-input {
+  background-color: #F3D7D4;
+  border: 2px solid #DB9F95;
+  color: #702C2B;
+  font-family: 'Courier Prime', monospace;
+  border-radius: 8px;
+}
+
+.vintage-input:focus {
+  border-color: #C56869;
+  box-shadow: 0 0 0 2px rgba(197, 104, 105, 0.2);
+}
+
+.vintage-textarea {
+  background-color: #F3D7D4;
+  border: 2px solid #DB9F95;
+  color: #702C2B;
+  font-family: 'Courier Prime', monospace;
+  border-radius: 8px;
+  min-height: 80px;
+}
+
+.vintage-textarea:focus {
+  border-color: #C56869;
+  box-shadow: 0 0 0 2px rgba(197, 104, 105, 0.2);
+}
+
+.vintage-select {
+  background-color: #F3D7D4;
+  border: 2px solid #DB9F95;
+  color: #702C2B;
+  font-family: 'Courier Prime', monospace;
+  border-radius: 8px;
+}
+
+.vintage-badge {
+  background-color: #C56869;
+  color: #F3D7D4;
+  font-family: 'Courier Prime', monospace;
+  font-weight: bold;
+  font-size: 0.75rem;
+}
+
+.vintage-icon {
+  color: #C56869;
+}
+
+.vintage-empty-title {
+  font-family: 'Special Elite', cursive;
+  color: #702C2B;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.vintage-empty-text {
+  font-family: 'Courier Prime', monospace;
+  color: #C56869;
+  font-style: italic;
+}
+
+.vintage-button-delete {
+  background-color: #dc2626;
+  color: white;
+  border: 2px solid #dc2626;
+  font-family: 'Courier Prime', monospace;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+}
+
+.vintage-button-delete:hover {
+  background-color: #b91c1c;
+  border-color: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(220, 38, 38, 0.3);
+}
+
